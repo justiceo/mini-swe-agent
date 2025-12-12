@@ -1,0 +1,7 @@
+agent:
+  agent_class: CLIAgent
+  config:
+    command_template: "python3 tests/test_data/mock_agent.py '{{task}}' --budget {{cost_limit}}"
+    extract_stats_regex:
+      total_tokens: "Total Tokens: (\\d+)"
+      cost: "Total Cost: \\$(\\d+\\.\\d+)"

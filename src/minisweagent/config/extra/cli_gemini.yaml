@@ -1,0 +1,11 @@
+agent:
+  agent_class: CLIAgent
+  config:
+    command_template: |
+      gemini run --budget {{cost_limit}} --task "{{task}}"
+    timeout: 600
+    setup_commands:
+      - pip install google-generativeai
+    extract_stats_regex:
+      total_tokens: "Tokens: (\\d+)"
+      cost: "Cost: \\$(\\d+\\.\\d+)"

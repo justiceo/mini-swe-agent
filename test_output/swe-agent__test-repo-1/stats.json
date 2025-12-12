@@ -1,0 +1,7 @@
+{
+  "duration_sec": 0.08609509468078613,
+  "exit_code": 2,
+  "instance_id": "swe-agent__test-repo-1",
+  "status": "failure",
+  "agent_name": "CLIAgent"
+}
