@@ -4,7 +4,7 @@
 
     === "pip"
 
-        Use pip to install `mini` in your current environment:
+        Use pip to install `sb-runner` in your current environment:
 
         ```bash
         pip install mini-swe-agent
@@ -13,15 +13,15 @@
         And try our command line interface
 
         ```bash
-        mini  # simple UI
-        mini -v  # visual UI
+        sb-runner  # simple UI
+        sb-runner -v  # visual UI
         mini-extra  # extra utilities
         ```
 
     === "uv (isolated)"
 
-        Use `uv`/`uvx` ([installation](https://docs.astral.sh/uv/getting-started/installation/)) to directly run the `mini` CLI.
-        Use this if you're only interested in the CLI but don't need python bindings (`mini` will be installed in an anonymous virtual environment).
+        Use `uv`/`uvx` ([installation](https://docs.astral.sh/uv/getting-started/installation/)) to directly run the `sb-runner` CLI.
+        Use this if you're only interested in the CLI but don't need python bindings (`sb-runner` will be installed in an anonymous virtual environment).
 
         Quickly install + run:
 
@@ -36,15 +36,15 @@
         ```bash
         uv tool install mini-swe-agent
         # then
-        mini  # simple UI
-        mini -v  # visual UI
+        sb-runner  # simple UI
+        sb-runner -v  # visual UI
         mini-extra  # extra utilities
         ```
 
     === "pipx (isolated)"
 
-        Use pipx ([installation](https://pipx.pypa.io/stable/installation/)) to directly run the `mini` CLI.
-        Use this if you're only interested in the CLI but don't need python bindings (`mini` will be installed in an anonymous virtual environment).
+        Use pipx ([installation](https://pipx.pypa.io/stable/installation/)) to directly run the `sb-runner` CLI.
+        Use this if you're only interested in the CLI but don't need python bindings (`sb-runner` will be installed in an anonymous virtual environment).
 
         Quick install + run:
 
@@ -62,8 +62,8 @@
         ```bash
         pipx install mini-swe-agent
         # then
-        mini  # simple UI
-        mini -v  # visual UI
+        sb-runner  # simple UI
+        sb-runner -v  # visual UI
         mini-extra  # extra utilities
         ```
 
@@ -82,8 +82,8 @@
         Then run:
 
         ```bash
-        mini  # simple UI
-        mini -v  # visual UI
+        sb-runner  # simple UI
+        sb-runner -v  # visual UI
         mini-extra  # extra utilities
         ```
 
@@ -122,7 +122,7 @@
 
 ## Models
 
-!!! note "Models should be set up the first time you run `mini`"
+!!! note "Models should be set up the first time you run `sb-runner`"
 
     * If you missed the setup wizard, just run `mini-extra config setup`
     * For more information, please check the [model setup quickstart](models/quickstart.md).

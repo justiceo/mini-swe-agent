@@ -105,10 +105,10 @@ What you get with both
 <table>
 <tr>
 <td width="50%">
-<a href="https://mini-swe-agent.com/latest/usage/mini/"><strong>Simple UI</strong></a> (<code>mini</code>)
+<a href="https://mini-swe-agent.com/latest/usage/mini/"><strong>Simple UI</strong></a> (<code>sb-runner</code>)
 </td>
 <td>
-<a href="https://mini-swe-agent.com/latest/usage/mini_v/"><strong>Visual UI</strong></a> (<code>mini -v</code>)
+<a href="https://mini-swe-agent.com/latest/usage/mini_v/"><strong>Visual UI</strong></a> (<code>sb-runner -v</code>)
 </td>
 </tr>
 <tr>
@@ -167,7 +167,7 @@ agent.run("Write a sudoku game")
 <td>
 
 * [Quick start](https://mini-swe-agent.com/latest/quickstart/)
-* [`mini`](https://mini-swe-agent.com/latest/usage/mini/)
+* [`sb-runner`](https://mini-swe-agent.com/latest/usage/mini/)
 * [FAQ](https://mini-swe-agent.com/latest/faq/)
 * [Global configuration](https://mini-swe-agent.com/latest/advanced/global_configuration/)
 * [Yaml configuration files](https://mini-swe-agent.com/latest/advanced/yaml_configuration/)
@@ -191,7 +191,7 @@ pip install pipx && pipx ensurepath && pipx run mini-swe-agent [-v]
 
 ```bash
 pip install mini-swe-agent
-mini -v  # run the CLI
+sb-runner -v  # run the CLI
 ```
 
 **Option 3:** Install from source (developer setup)
@@ -199,13 +199,13 @@ mini -v  # run the CLI
 ```bash
 git clone https://github.com/SWE-agent/mini-swe-agent.git
 cd mini-swe-agent && pip install -e .
-mini [-v]  # run the CLI
+sb-runner [-v]  # run the CLI
 ```
 
 Read more in our [documentation](https://mini-swe-agent.com/latest/):
 
 * [Quick start guide](https://mini-swe-agent.com/latest/quickstart/)
-* More on [`mini`](https://mini-swe-agent.com/latest/usage/mini/) and [`mini -v`](https://mini-swe-agent.com/latest/usage/mini_v/)
+* More on [`sb-runner`](https://mini-swe-agent.com/latest/usage/mini/) and [`sb-runner -v`](https://mini-swe-agent.com/latest/usage/mini_v/)
 * [Global configuration](https://mini-swe-agent.com/latest/advanced/global_configuration/)
 * [Yaml configuration files](https://mini-swe-agent.com/latest/advanced/yaml_configuration/)
 * [Power up with the cookbook](https://mini-swe-agent.com/latest/advanced/cookbook/)

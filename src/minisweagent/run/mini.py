@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-"""Run mini-SWE-agent in your local environment. This is the default executable `mini`."""
+"""Run mini-SWE-agent in your local environment. This is the default executable `sb-runner`."""
 # Read this first: https://mini-swe-agent.com/latest/usage/mini/  (usage)
 
 import os
@@ -35,8 +35,8 @@ _HELP_TEXT = """Run mini-SWE-agent in your local environment.
 [not dim]
 There are two different user interfaces:
 
-[bold green]mini[/bold green] Simple REPL-style interface
-[bold green]mini -v[/bold green] Pager-style interface (Textual)
+[bold green]sb-runner[/bold green] Simple REPL-style interface
+[bold green]sb-runner -v[/bold green] Pager-style interface (Textual)
 
 More information about the usage: [bold green]https://mini-swe-agent.com/latest/usage/mini/[/bold green]
 [/not dim]

@@ -433,9 +433,9 @@ def test_python_m_minisweagent_help():
 
 
 def test_mini_script_help():
-    """Test that the mini script entry point help works."""
+    """Test that the sb-runner script entry point help works."""
     result = subprocess.run(
-        ["mini", "--help"],
+        ["sb-runner", "--help"],
         capture_output=True,
         text=True,
         timeout=10,
