@@ -177,6 +177,71 @@ agent.run("Write a sudoku game")
 </tr>
 </table>
 
+## 🔬 CLI Agent Evaluator
+
+`mini-swe-agent` can now act as a harness to evaluate **external CLI Agents** (like Gemini CLI, Codex CLI, Claude Code).
+It provisions the environment, runs your agent command for each task, enforces limits, and captures detailed stats.
+
+### How it works
+
+1. **Install mini-swe-agent**:
+   ```bash
+   pip install mini-swe-agent
+   ```
+
+2. **Configure your CLI Agent**:
+   Create a YAML config file (e.g., `my_agent.yaml`):
+   ```yaml
+   agent:
+     agent_class: CLIAgent
+     config:
+       # The command to run for each task. Use jinja2 placeholders.
+       command_template: |
+         my-cli-tool run --task "{{task}}" --budget {{cost_limit}}
+       timeout: 600
+       # Regex to extract metrics from stdout/stderr
+       extract_stats_regex:
+         total_tokens: "Tokens Used: (\\d+)"
+         cost: "Cost: \\$(\\d+\\.\\d+)"
+       # Optional setup commands
+       setup_commands:
+         - pip install my-cli-tool
+   ```
+   *Preset configs are available in `src/minisweagent/config/extra/` for Gemini, Claude, etc.*
+
+3. **Run Evaluation**:
+   Use `mini-extra swebench` to run your agent on SWE-bench instances.
+   ```bash
+   mini-extra swebench \
+     --config my_agent.yaml \
+     --subset lite \
+     --output results/my_run \
+     --workers 4
+   ```
+
+4. **Compare Results**:
+   Compare your run against a baseline or another run.
+   ```bash
+   mini-extra compare results/baseline_run results/my_run
+   ```
+
+### Runner Options (`mini-extra swebench`)
+
+| Option | Description | Default |
+|Str|---|---|
+| `--config`, `-c` | Path to the agent configuration file | `swebench.yaml` |
+| `--subset` | SWE-bench subset (`lite`, `verified`, `full`) | `lite` |
+| `--output`, `-o` | Output directory for results | Current dir |
+| `--workers`, `-w` | Number of parallel workers | 1 |
+| `--model`, `-m` | Model name (if agent requires it) | - |
+| `--filter` | Regex to filter instance IDs | - |
+| `--slice` | Slice instances (e.g. `0:10`) | - |
+| `--environment-class` | `docker`, `singularity`, or `local` | `docker` |
+| `--split` | Dataset split | `dev` |
+| `--shuffle` | Shuffle instances | `False` |
+| `--redo-existing` | Redo existing instances | `False` |
+| `--model-class` | Model class to use | - |
+
 ## Let's get started!
 
 **Option 1:** If you just want to try out the CLI (package installed in anonymous virtual environment)

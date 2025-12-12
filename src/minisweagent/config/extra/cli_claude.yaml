@@ -1,0 +1,11 @@
+agent:
+  agent_class: CLIAgent
+  config:
+    command_template: |
+      claude --budget {{cost_limit}} "{{task}}"
+    timeout: 600
+    setup_commands:
+      - pip install anthropic
+    extract_stats_regex:
+      total_tokens: "Total Tokens: (\\d+)"
+      cost: "Total Cost: \\$(\\d+\\.\\d+)"

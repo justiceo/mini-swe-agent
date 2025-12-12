@@ -20,6 +20,7 @@ from rich.live import Live
 
 from minisweagent import Environment
 from minisweagent.agents.default import DefaultAgent
+from minisweagent.agents.cli import CLIAgent
 from minisweagent.config import builtin_config_dir, get_config_path
 from minisweagent.environments import get_environment
 from minisweagent.models import get_model
@@ -64,6 +65,44 @@ class ProgressTrackingAgent(DefaultAgent):
             self.instance_id, f"Step {self.model.n_calls + 1:3d} (${self.model.cost:.2f})"
         )
         return super().step()
+
+
+class ProgressTrackingCLIAgent(CLIAgent):
+    """Simple wrapper around CLIAgent that provides progress updates."""
+
+    def __init__(self, *args, progress_manager: RunBatchProgressManager, instance_id: str = "", **kwargs):
+        super().__init__(*args, **kwargs)
+        self.progress_manager: RunBatchProgressManager = progress_manager
+        self.instance_id = instance_id
+
+    def run(self, task: str, **kwargs) -> tuple[str, str]:
+        """Override run to provide progress updates."""
+        self.progress_manager.update_instance_status(self.instance_id, "Running CLI Agent...")
+        result = super().run(task, **kwargs)
+        self.progress_manager.update_instance_status(self.instance_id, "Finished")
+        return result
+
+
+def get_agent(config, env, model, progress_manager, instance_id):
+    agent_config = config.get("agent", {})
+    agent_class_name = agent_config.get("agent_class", "DefaultAgent")
+
+    if agent_class_name == "CLIAgent":
+        return ProgressTrackingCLIAgent(
+            model,
+            env,
+            progress_manager=progress_manager,
+            instance_id=instance_id,
+            config=agent_config.get("config", {}), # Pass the nested config directly
+        )
+
+    return ProgressTrackingAgent(
+        model,
+        env,
+        progress_manager=progress_manager,
+        instance_id=instance_id,
+        **agent_config,
+    )
 
 
 def get_swebench_docker_image_name(instance: dict) -> str:
@@ -142,14 +181,18 @@ def process_instance(
 
     try:
         env = get_sb_environment(config, instance)
-        agent = ProgressTrackingAgent(
-            model,
-            env,
-            progress_manager=progress_manager,
-            instance_id=instance_id,
-            **config.get("agent", {}),
-        )
+        agent = get_agent(config, env, model, progress_manager, instance_id)
         exit_status, result = agent.run(task)
+
+        # Save stats if available (Phase 3.1)
+        if hasattr(agent, "last_run_stats"):
+            instance_dir.mkdir(parents=True, exist_ok=True)
+            stats = agent.last_run_stats.copy()
+            stats["instance_id"] = instance_id
+            stats["status"] = exit_status
+            stats["agent_name"] = config.get("agent", {}).get("agent_class", "DefaultAgent")
+            (instance_dir / "stats.json").write_text(json.dumps(stats, indent=2))
+
     except Exception as e:
         logger.error(f"Error processing instance {instance_id}: {e}", exc_info=True)
         exit_status, result = type(e).__name__, str(e)

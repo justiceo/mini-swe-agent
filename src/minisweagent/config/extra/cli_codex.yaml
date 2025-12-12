@@ -1,0 +1,11 @@
+agent:
+  agent_class: CLIAgent
+  config:
+    command_template: |
+      codex-cli run --limit {{cost_limit}} "{{task}}"
+    timeout: 600
+    setup_commands:
+      - pip install openai
+    extract_stats_regex:
+      total_tokens: "Tokens Used: (\\d+)"
+      cost: "Estimated Cost: \\$(\\d+\\.\\d+)"
