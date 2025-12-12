@@ -59,8 +59,8 @@ nav:
     - "Overview": index.md
     - "Quick start": quickstart.md
     - "Command line usage":
-      - "<code>mini</code>": usage/mini.md
-      - "<code>mini -v</code>": usage/mini_v.md
+      - "<code>sb-runner</code>": usage/mini.md
+      - "<code>sb-runner -v</code>": usage/mini_v.md
       - "SWE-bench": usage/swebench.md
       - "Inspector": usage/inspector.md
     - "Language models":

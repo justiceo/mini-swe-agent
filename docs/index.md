@@ -97,10 +97,10 @@ Here's some details:
 <table>
 <tr>
 <td width="50%">
-<a href="usage/mini"><strong>Simple UI</strong></a> (<code>mini</code>)
+<a href="usage/mini"><strong>Simple UI</strong></a> (<code>sb-runner</code>)
 </td>
 <td>
-<a href="usage/mini_v"><strong>Visual UI</strong></a> (<code>mini -v</code>)
+<a href="usage/mini_v"><strong>Visual UI</strong></a> (<code>sb-runner -v</code>)
 </td>
 </tr>
 <tr>
@@ -162,7 +162,7 @@ agent.run("Write a sudoku game")</code></pre>
 <td>
 <ul>
 <li><a href="quickstart">Quick start</a></li>
-<li><a href="usage/mini"><code>mini</code></a></li>
+<li><a href="usage/mini"><code>sb-runner</code></a></li>
 <li><a href="faq">FAQ</a></li>
 <li><a href="advanced/global_configuration">Global configuration</a></li>
 <li><a href="advanced/yaml_configuration">Yaml configuration</a></li>
@@ -191,7 +191,7 @@ agent.run("Write a sudoku game")</code></pre>
         <span class="material-icons nav-card-icon">flash_on</span>
         <span class="nav-card-title">Usage: Simple UI</span>
       </div>
-      <p class="nav-card-description">Learn to use the <code>mini</code> command</p>
+      <p class="nav-card-description">Learn to use the <code>sb-runner</code> command</p>
     </div>
   </a>
 
@@ -201,7 +201,7 @@ agent.run("Write a sudoku game")</code></pre>
         <span class="material-icons nav-card-icon">visibility</span>
         <span class="nav-card-title">Usage: Visual UI</span>
       </div>
-      <p class="nav-card-description">Try the visual interface with <code>mini -v</code></p>
+      <p class="nav-card-description">Try the visual interface with <code>sb-runner -v</code></p>
     </div>
   </a>
 
