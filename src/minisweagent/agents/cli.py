@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, asdict
 import re
 import subprocess
 import time
@@ -25,10 +25,19 @@ class CLIAgent:
         kwargs.pop('agent_class', None)
 
         # If 'config' key is present in kwargs (nested config structure), use it
+        # We filter kwargs to only pass fields defined in CLIAgentConfig to avoid TypeError
+        config_kwargs = {}
         if 'config' in kwargs and isinstance(kwargs['config'], dict):
-             self.config = config_class(**kwargs['config'])
+             config_kwargs = kwargs['config']
         else:
-             self.config = config_class(**kwargs)
+             config_kwargs = kwargs
+
+        # Better: use __annotations__ or dataclasses.fields
+        from dataclasses import fields
+        valid_fields = {f.name for f in fields(config_class)}
+
+        filtered_kwargs = {k: v for k, v in config_kwargs.items() if k in valid_fields}
+        self.config = config_class(**filtered_kwargs)
 
         self.env = env
         self.model = model # Not used but required by Agent protocol/interface
@@ -46,7 +55,7 @@ class CLIAgent:
         # Render command
         template_vars = {
             "task": task,
-            "cost_limit": getattr(kwargs.get("config", {}), "cost_limit", 10.0), # Example fallback
+            "cost_limit": kwargs.get("config", {}).get("cost_limit", 10.0), # Example fallback
             **kwargs
         }
 
@@ -67,6 +76,11 @@ class CLIAgent:
             stdout = e.output.decode("utf-8", errors="replace") if hasattr(e, "output") and isinstance(e.output, bytes) else getattr(e, "output", "") or ""
             stderr = e.stderr.decode("utf-8", errors="replace") if hasattr(e, "stderr") and isinstance(e.stderr, bytes) else getattr(e, "stderr", "") or ""
 
+            # Since we reverted LocalEnvironment to combine streams, stdout might contain everything
+            # But if env raises exception, we depend on what exception contains.
+            # LocalEnvironment now catches exceptions and returns dict, so this except block might not be reached for LocalEnvironment.
+            # However, other environments (like Docker) might still raise exceptions.
+
             duration = time.time() - start_time
             stats = self._extract_stats(str(stdout) + "\n" + str(stderr))
             stats["duration_sec"] = duration
@@ -80,7 +94,12 @@ class CLIAgent:
         # Check return code
         return_code = output.get("returncode", 0)
 
-        stats = self._extract_stats(output.get("stdout", "") + "\n" + output.get("stderr", ""))
+        # Handle combined output from LocalEnvironment or separated output from others
+        raw_output = output.get("output", "")
+        if not raw_output:
+            raw_output = output.get("stdout", "") + "\n" + output.get("stderr", "")
+
+        stats = self._extract_stats(raw_output)
         stats["duration_sec"] = duration
         stats["exit_code"] = return_code
 
@@ -89,7 +108,7 @@ class CLIAgent:
         self.last_run_stats = stats
 
         if return_code != 0:
-            return "failure", f"Command failed with code {return_code}. Output: {output.get('stdout', '')}\n{output.get('stderr', '')}\nPatch: {patch}"
+            return "failure", f"Command failed with code {return_code}. Output: {raw_output}\nPatch: {patch}"
 
         return "success", patch
 

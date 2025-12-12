@@ -30,16 +30,9 @@ class LocalEnvironment:
             encoding="utf-8",
             errors="replace",
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
         )
-        # Combine stdout and stderr for output, but keep them separate for agents that need them
-        output = result.stdout + result.stderr
-        return {
-            "output": output,
-            "stdout": result.stdout,
-            "stderr": result.stderr,
-            "returncode": result.returncode
-        }
+        return {"output": result.stdout, "returncode": result.returncode}
 
     def get_template_vars(self) -> dict[str, Any]:
         return asdict(self.config) | platform.uname()._asdict() | os.environ
